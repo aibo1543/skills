@@ -12,7 +12,7 @@ from PIL import Image
 
 W, H = 1080, 1920
 INK = '#1d1b2e'
-SKIN, CHEEK, NOSE, HAIR = '#f2a195', '#e46978', '#de4d5c', '#5a3a29'
+SKIN, CHEEK, NOSE, HAIR = '#f09693', '#e5787f', '#d6585c', '#5a3a29'
 GOLD, BRASS, RED, BLUE = '#edc24d', '#cf9e32', '#df4f55', '#3964ba'
 WHITE, IVORY, PINK = '#ffffff', '#faf6ee', '#f2a4b2'
 GRASS, FAR, GREEN = '#6db15a', '#88be70', '#559646'

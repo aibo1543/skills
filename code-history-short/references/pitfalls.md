@@ -14,7 +14,7 @@ python review.py out/demo.mp4 --title-end 1.8 --folder out/demo_qc
 - script_example.py 的 LINES 每行是编号、英文、句后停顿秒数、中文。voice.py 无参数时读英文，zh- 开头的声音读中文。需要联网。已有匹配的 out/voice.wav 与 out/words.json 时可直接渲染。不同语种用分开的输出目录。
 - 选定后把 `script_example.py` 的 `TITLES` 换成用户确认的各语言首帧标题（每行一个字符串，按语义换行，仅用于画面绘制），并把 `LINES` 最开头的钩子句与过渡句（中文统一以「你敢相信吗？」起手 +「事情是这样的。」，英文统一以 “Can you believe...” 起手 + “Here is how it happened.”）换成用户一并确认的开场叙述原文。仅修改画面 `TITLES` 无需重录；修改开场叙述或正文台词须重新运行 `voice.py` 导出逐词时间。改造现有渲染器时也要在第 0 帧调用 `draw_title`。新镜头同时替换示例的军官与鸸鹋。
 - 从 scripts 复制时保留各个脚本之间的相对位置。`storybook.py` 提供画布、背景、镜位、表情和固定种子短线，`company.py` 提供人物、动物和握持示例。主角以双眼中点定位，`put` 控制轮廓，`g` 组合道具与肢体，`render(scene, 270)` 可试构图。交付时从原始矢量重渲。
-- `draw.py` 输出 `out/character.png` 和 `out/studies.png`，先对照 [参考片风格](napoleon.md)。`render.py` 用实录时间演示敬礼、嚼麦、队列亮相，最多三段。正式镜头另写分镜、表演与摄影，按实际台词重排。新故事不应保留示例人物。
+- `draw.py` 输出 `out/character.png` 和 `out/studies.png`，用于检查镜头调度。人物画法以[固定样图](character-style.png)和[绘制规范](acting-prompt.md)为准。`render.py` 用实录时间演示敬礼、嚼麦、队列亮相，最多三段。正式镜头另写分镜、表演与摄影，按实际台词重排。新故事不应保留示例人物。
 - 声音示范可查《鸸鹋战争》V3 的 `music.py`。把接触声、停乐时刻、下一段配乐起点写到镜头表。音乐许可与署名逐片记录。
 - motion.py 的 tween(t, (0, 0), (.3, -12), (.65, 80), (.8, 72)) 给出预备、过冲与回稳。anchor(局部握点, 道具中心, 角度, 倍率) 对应 SVG 的 translate rotate scale。joint(肩, 腕, 上臂长, 前臂长, bend=1) 计算肘点，镜像时更换弯曲侧。不可达会报错。优先修正姿势及握点。
 - captions.py 的 captions(data, phrases) 读含 lines、words、end 的时间表。phrases 可省略，也可按行号指定切句，如 {3: ['手一滑', '全场安静了']}。文字应与实读词一致，合并的词界按字插值。draw_caption(image, t, cues, y=.845, avoid=[(左, 上, 右, 下)]) 可传多个屏幕坐标框。使用整镜的动作包围框稳定落位。过长或无处放置时重排。数字和多音字要实听。
